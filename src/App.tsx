@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
+  Bot,
   CakeSlice,
   CalendarDays,
   Check,
   ChevronDown,
   Clock3,
+  Gift,
   Heart,
   Instagram,
   Mail,
@@ -22,6 +24,7 @@ import {
   Truck,
   UserRound,
   UtensilsCrossed,
+  Wand2,
   X,
 } from 'lucide-react';
 
@@ -188,6 +191,42 @@ function App() {
         <section className="trust-bar"><div><span className="trust-icon"><Sparkles size={18} /></span><p><strong>Freshly prepared</strong><small>Made to order, always</small></p></div><div><span className="trust-icon"><UtensilsCrossed size={18} /></span><p><strong>Premium ingredients</strong><small>Only the good stuff</small></p></div><div><span className="trust-icon"><Heart size={18} /></span><p><strong>Made with love</strong><small>From our family to yours</small></p></div><div><span className="trust-icon"><Phone size={18} /></span><p><strong>Easy WhatsApp ordering</strong><small>We are one message away</small></p></div></section>
 
         <section id="about" className="section about-section container"><div className="about-photo"><img src={pastryImage} alt="Fresh bakery creations" /><div className="photo-label"><span>Since today</span><strong>Good things<br />take time.</strong></div></div><div className="about-copy"><p className="eyebrow">A LITTLE ABOUT US</p><h2>Small moments.<br /><em>Big memories.</em></h2><p>At The Cake Factory & Bakery, we believe the best celebrations begin with something made by hand. From a quiet slice of cake to a table full of hungry friends, our kitchen is here for life's delicious in-between moments.</p><p>Our cakes are finished with patience, our pizzas are served warm, and every order is made with the kind of care we would serve our own family.</p><button className="button outline" onClick={() => scrollTo('contact')}>Visit our bakery <MapPin size={16} /></button></div></section>
+
+        <section className="ai-features-section">
+          <div className="container">
+            <div className="ai-features-heading">
+              <p className="eyebrow">EXPERIENCE MORE</p>
+              <h2>Try our <em>AI-powered</em> bakery tools.</h2>
+              <p className="section-intro">Design custom cakes, chat with our smart assistant, or spin for an exclusive discount.</p>
+            </div>
+            <div className="ai-features-grid">
+              <a className="ai-feature-card ai-cake" href="https://thecakefactoryai.lovable.app" target="_blank" rel="noopener noreferrer">
+                <div className="ai-feature-bg"></div>
+                <div className="ai-feature-icon"><CakeSlice size={30} /></div>
+                <div className="ai-feature-emoji">🎂</div>
+                <h3>AI CAKE DESIGNER</h3>
+                <p>Design Your Dream Cake with AI!</p>
+                <span className="ai-feature-cta">TAP TO OPEN <ArrowRight size={16} /></span>
+              </a>
+              <a className="ai-feature-card ai-chatbot" href="https://thecakefactorychatbot.lovable.app" target="_blank" rel="noopener noreferrer">
+                <div className="ai-feature-bg"></div>
+                <div className="ai-feature-icon"><Bot size={30} /></div>
+                <div className="ai-feature-emoji">🤖</div>
+                <h3>AI CHATBOT</h3>
+                <p>Your Smart Bakery Assistant — Ask Anything!</p>
+                <span className="ai-feature-cta">TAP TO OPEN <ArrowRight size={16} /></span>
+              </a>
+              <a className="ai-feature-card ai-spin" href="https://spinwheelbakery.lovable.app" target="_blank" rel="noopener noreferrer">
+                <div className="ai-feature-bg"></div>
+                <div className="ai-feature-icon"><Gift size={30} /></div>
+                <div className="ai-feature-emoji">🎁</div>
+                <h3>SPIN &amp; WIN</h3>
+                <p>Try Your Luck &amp; Get Exclusive Discounts!</p>
+                <span className="ai-feature-cta">SPIN NOW <ArrowRight size={16} /></span>
+              </a>
+            </div>
+          </div>
+        </section>
 
         <section id="cakes" className="section catalog-section"><div className="container"><div className="section-heading"><div><p className="eyebrow">THE CAKE COUNTER</p><h2>Choose your <em>sweet thing.</em></h2></div><p className="section-intro">From familiar favourites to rich, celebratory layers. Every cake starts with a little joy.</p></div><div className="catalog-toolbar"><div className="search-field"><Search size={17} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search cakes..." /></div><div className="filter-pills">{['All', 'Classic', 'Chocolate', 'Fruit', 'Signature'].map((filter) => <button key={filter} className={cakeFilter === filter ? 'selected' : ''} onClick={() => setCakeFilter(filter)}>{filter}</button>)}</div><label className="sort-select">Sort <select value={sortPrice} onChange={(event) => setSortPrice(event.target.value)}><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select><ChevronDown size={14} /></label></div><div className="product-grid">{filteredCakes.map((cake) => <ProductCard key={cake.id} product={cake} wished={wishlist.includes(cake.id)} onWish={toggleWishlist} onAdd={addToCart} onCustomize={setCustomize} />)}</div></div></section>
 
