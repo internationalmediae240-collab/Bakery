@@ -1,4 +1,15 @@
 User-agent: *
 Allow: /
 
+# Block only non-content, user-specific views
+Disallow: /*/cart
+Disallow: /*/checkout
+Disallow: /*/account
+
+# Crawl JS/CSS so Google can render the page
+Allow: /*.js$
+Allow: /*.css$
+Allow: /*.woff2$
+Allow: /images/
+
 Sitemap: https://thecakefactorybutwal.vercel.app/sitemap.xml

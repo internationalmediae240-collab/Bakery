@@ -24,9 +24,12 @@ import {
   Truck,
   UserRound,
   UtensilsCrossed,
-  Wand2,
   X,
 } from 'lucide-react';
+import { PAGES, SITE } from './seo/pages';
+import { useSeo } from './seo/useSeo';
+import { BirthdayPage } from './pages/BirthdayPage';
+import { ChocolatePage, WeddingPage, CustomPage, DeliveryPage, PastryPage, BlogPage } from './pages/landing';
 
 type Product = {
   id: string;
@@ -111,6 +114,25 @@ function App() {
   const [welcome, setWelcome] = useState(() => !sessionStorage.getItem('cake-welcome'));
   const [profile, setProfile] = useState(() => JSON.parse(localStorage.getItem('cake-profile') || 'null'));
   const [dark, setDark] = useState(() => localStorage.getItem('cake-dark') === 'true');
+  const [route, setRoute] = useState(() => window.location.hash.startsWith('#/') ? window.location.hash.slice(1) : '/');
+
+  useEffect(() => {
+    const sync = () => setRoute(window.location.hash.startsWith('#/') ? window.location.hash.slice(1) : '/');
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
+  }, []);
+
+  useEffect(() => { window.scrollTo(0, 0); }, [route]);
+
+  const goHome = (section: string) => {
+    if (route !== '/') {
+      window.location.hash = '';
+      setRoute('/');
+      window.setTimeout(() => document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' }), 80);
+    } else {
+      scrollTo(section);
+    }
+  };
 
   useEffect(() => localStorage.setItem('cake-cart', JSON.stringify(cart)), [cart]);
   useEffect(() => localStorage.setItem('cake-wishlist', JSON.stringify(wishlist)), [wishlist]);
@@ -166,6 +188,46 @@ function App() {
     setCheckoutOpen(false);
   };
 
+  const homeJsonLd = useMemo(() => [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${SITE}/#webpage`,
+      url: `${SITE}/`,
+      name: PAGES.home.title,
+      description: PAGES.home.description,
+      isPartOf: { '@id': `${SITE}/#website` },
+      about: { '@id': `${SITE}/#bakery` },
+      inLanguage: 'en',
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'Fresh cakes at The Cake Factory & Bakery Butwal',
+      itemListElement: cakes.map((cake, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': 'Product',
+          name: `${cake.name} Cake`,
+          description: cake.description,
+          image: cake.image,
+          category: cake.category,
+          brand: { '@type': 'Brand', name: 'The Cake Factory & Bakery' },
+          offers: {
+            '@type': 'Offer',
+            price: cake.price,
+            priceCurrency: 'NPR',
+            availability: 'https://schema.org/InStock',
+            url: `${SITE}/#cakes`,
+          },
+        },
+      })),
+    },
+  ], []);
+
+  useSeo(PAGES.home, homeJsonLd, route === '/');
+
   const saveProfile = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
@@ -185,12 +247,13 @@ function App() {
         </nav>
       </header>
 
+      {route === '/' ? (
       <main>
-        <section id="home" className="hero"><div className="hero-image"><img src={cakeImage} alt="Beautiful celebration cakes" /></div><div className="hero-copy container"><p className="eyebrow"><span /> BUTWAL'S SWEETEST ADDRESS</p><h1>Freshly baked<br /><em>happiness,</em><br />made with love.</h1><p className="hero-text">Delicious cakes, freshly prepared pizzas and sweet moments for every celebration.</p><div className="hero-buttons"><button className="button primary" onClick={() => scrollTo('cakes')}>Explore our cakes <ArrowRight size={16} /></button><button className="button text-button" onClick={() => scrollTo('pizza')}>Order pizza <ArrowRight size={16} /></button></div><div className="hero-note"><div className="avatar-stack"><span>TC</span><span>♡</span><span>★</span></div><p><strong>Made fresh, just for you.</strong><br />Every order is a little celebration.</p></div></div><div className="hero-stamp"><Star size={15} fill="currentColor" /> Baked today<br /><strong>with care</strong></div></section>
+        <section id="home" className="hero"><div className="hero-image"><img src={cakeImage} alt="Fresh birthday and celebration cakes at The Cake Factory and Bakery in Butwal, Nepal" width="940" height="650" /></div><div className="hero-copy container"><p className="eyebrow"><span /> BUTWAL'S SWEETEST ADDRESS</p><h1>Freshly baked<br /><em>happiness,</em><br />made with love in Butwal.</h1><p className="hero-text">Delicious cakes, freshly prepared pizzas and sweet moments for every celebration.</p><div className="hero-buttons"><button className="button primary" onClick={() => scrollTo('cakes')}>Explore our cakes <ArrowRight size={16} /></button><button className="button text-button" onClick={() => scrollTo('pizza')}>Order pizza <ArrowRight size={16} /></button></div><div className="hero-note"><div className="avatar-stack"><span>TC</span><span>♡</span><span>★</span></div><p><strong>Made fresh, just for you.</strong><br />Every order is a little celebration.</p></div></div><div className="hero-stamp"><Star size={15} fill="currentColor" /> Baked today<br /><strong>with care</strong></div></section>
 
         <section className="trust-bar"><div><span className="trust-icon"><Sparkles size={18} /></span><p><strong>Freshly prepared</strong><small>Made to order, always</small></p></div><div><span className="trust-icon"><UtensilsCrossed size={18} /></span><p><strong>Premium ingredients</strong><small>Only the good stuff</small></p></div><div><span className="trust-icon"><Heart size={18} /></span><p><strong>Made with love</strong><small>From our family to yours</small></p></div><div><span className="trust-icon"><Phone size={18} /></span><p><strong>Easy WhatsApp ordering</strong><small>We are one message away</small></p></div></section>
 
-        <section id="about" className="section about-section container"><div className="about-photo"><img src={pastryImage} alt="Fresh bakery creations" /><div className="photo-label"><span>Since today</span><strong>Good things<br />take time.</strong></div></div><div className="about-copy"><p className="eyebrow">A LITTLE ABOUT US</p><h2>Small moments.<br /><em>Big memories.</em></h2><p>At The Cake Factory & Bakery, we believe the best celebrations begin with something made by hand. From a quiet slice of cake to a table full of hungry friends, our kitchen is here for life's delicious in-between moments.</p><p>Our cakes are finished with patience, our pizzas are served warm, and every order is made with the kind of care we would serve our own family.</p><button className="button outline" onClick={() => scrollTo('contact')}>Visit our bakery <MapPin size={16} /></button></div></section>
+        <section id="about" className="section about-section container"><div className="about-photo"><img src={pastryImage} alt="Freshly baked pastries and cakes at our bakery in Butwal, Nepal" width="940" height="650" loading="lazy" /><div className="photo-label"><span>Since today</span><strong>Good things<br />take time.</strong></div></div><div className="about-copy"><p className="eyebrow">A LITTLE ABOUT US</p><h2>Small moments.<br /><em>Big memories.</em></h2><p>At The Cake Factory & Bakery, we believe the best celebrations begin with something made by hand. From a quiet slice of cake to a table full of hungry friends, our kitchen is here for life's delicious in-between moments.</p><p>Our cakes are finished with patience, our pizzas are served warm, and every order is made with the kind of care we would serve our own family.</p><button className="button outline" onClick={() => scrollTo('contact')}>Visit our bakery <MapPin size={16} /></button></div></section>
 
         <section className="ai-features-section">
           <div className="container">
@@ -230,18 +293,30 @@ function App() {
 
         <section id="cakes" className="section catalog-section"><div className="container"><div className="section-heading"><div><p className="eyebrow">THE CAKE COUNTER</p><h2>Choose your <em>sweet thing.</em></h2></div><p className="section-intro">From familiar favourites to rich, celebratory layers. Every cake starts with a little joy.</p></div><div className="catalog-toolbar"><div className="search-field"><Search size={17} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search cakes..." /></div><div className="filter-pills">{['All', 'Classic', 'Chocolate', 'Fruit', 'Signature'].map((filter) => <button key={filter} className={cakeFilter === filter ? 'selected' : ''} onClick={() => setCakeFilter(filter)}>{filter}</button>)}</div><label className="sort-select">Sort <select value={sortPrice} onChange={(event) => setSortPrice(event.target.value)}><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select><ChevronDown size={14} /></label></div><div className="product-grid">{filteredCakes.map((cake) => <ProductCard key={cake.id} product={cake} wished={wishlist.includes(cake.id)} onWish={toggleWishlist} onAdd={addToCart} onCustomize={setCustomize} />)}</div></div></section>
 
-        <section id="pizza" className="pizza-section"><div className="container pizza-inner"><div className="pizza-copy"><p className="eyebrow">FROM THE OVEN</p><h2>Pizza night,<br /><em>done right.</em></h2><p>Golden edges, generous toppings and a whole lot of comfort. Pick your favourite and let us make it fresh.</p><div className="pizza-options">{pizzas.filter((pizza) => pizza.price).map((pizza) => <button key={pizza.id} className="pizza-row" onClick={() => addToCart(pizza)}><span><strong>{pizza.category} pizza</strong><small>{pizza.size} · freshly baked</small></span><b>{money(pizza.price || 0)}</b><Plus size={17} /></button>)}</div><p className="contact-price">Large veg pizza? <a href="tel:9707597002">Contact us for price</a></p></div><div className="pizza-visual"><img src={pizzaImage} alt="Fresh pizza dough being prepared" /><div className="pizza-badge"><span>Hot from<br />the oven</span><UtensilsCrossed size={23} /></div></div></div></section>
+        <section id="pizza" className="pizza-section"><div className="container pizza-inner"><div className="pizza-copy"><p className="eyebrow">FROM THE OVEN</p><h2>Pizza night,<br /><em>done right.</em></h2><p>Golden edges, generous toppings and a whole lot of comfort. Pick your favourite and let us make it fresh.</p><div className="pizza-options">{pizzas.filter((pizza) => pizza.price).map((pizza) => <button key={pizza.id} className="pizza-row" onClick={() => addToCart(pizza)}><span><strong>{pizza.category} pizza</strong><small>{pizza.size} · freshly baked</small></span><b>{money(pizza.price || 0)}</b><Plus size={17} /></button>)}</div><p className="contact-price">Large veg pizza? <a href="tel:9707597002">Contact us for price</a></p></div><div className="pizza-visual"><img src={pizzaImage} alt="Freshly baked veg and chicken pizza at The Cake Factory Butwal" width="940" height="650" loading="lazy" /><div className="pizza-badge"><span>Hot from<br />the oven</span><UtensilsCrossed size={23} /></div></div></div></section>
 
         <section id="treats" className="section treats-section"><div className="container"><div className="section-heading"><div><p className="eyebrow">FRESH FROM THE TRAY</p><h2>Doughnuts, burgers <em>& pastries.</em></h2></div><p className="section-intro">Little bites and quick favourites, made fresh for everyday cravings.</p></div><h3 className="treat-heading">Doughnuts</h3><div className="product-grid">{treats.filter((item) => item.type === 'doughnut').map((item) => <ProductCard key={item.id} product={item} wished={wishlist.includes(item.id)} onWish={toggleWishlist} onAdd={addToCart} onCustomize={setCustomize} />)}</div><h3 className="treat-heading">Burgers</h3><div className="product-grid">{treats.filter((item) => item.type === 'burger').map((item) => <ProductCard key={item.id} product={item} wished={wishlist.includes(item.id)} onWish={toggleWishlist} onAdd={addToCart} onCustomize={setCustomize} />)}</div><h3 className="treat-heading">Pastries</h3><div className="product-grid">{treats.filter((item) => item.type === 'pastry').map((item) => <ProductCard key={item.id} product={item} wished={wishlist.includes(item.id)} onWish={toggleWishlist} onAdd={addToCart} onCustomize={setCustomize} />)}</div></div></section>
 
-        <section id="gallery" className="section gallery-section container"><div className="section-heading"><div><p className="eyebrow">FROM OUR KITCHEN</p><h2>Made for <em>the moment.</em></h2></div><p className="section-intro">A little peek at the sweetness and craft behind every order.</p></div><div className="gallery-grid"><img src={cakeImage} alt="Cake collection" /><img src={chocolateImage} alt="Chocolate cake" /><img src={pastryImage} alt="Bakery pastry" /><div className="gallery-quote"><Star size={17} fill="currentColor" /><p>“The best things in life are better with cake.”</p><span>— Our kitchen</span></div></div></section>
+        <section id="gallery" className="section gallery-section container"><div className="section-heading"><div><p className="eyebrow">FROM OUR KITCHEN</p><h2>Made for <em>the moment.</em></h2></div><p className="section-intro">A little peek at the sweetness and craft behind every order.</p></div><div className="gallery-grid"><img src={cakeImage} alt="Celebration cake collection at our Butwal bakery" width="940" height="650" loading="lazy" /><img src={chocolateImage} alt="Rich chocolate truffle cake with smooth ganache" width="940" height="650" loading="lazy" /><img src={pastryImage} alt="Flaky fresh pastry from our Butwal pastry shop" width="940" height="650" loading="lazy" /><div className="gallery-quote"><Star size={17} fill="currentColor" /><p>“The best things in life are better with cake.”</p><span>— Our kitchen</span></div></div></section>
 
         <section id="offers" className="offers-section"><div className="container offer-card"><div><p className="eyebrow">CELEBRATIONS WELCOME</p><h2>Have something<br /><em>special in mind?</em></h2><p>Tell us what you are celebrating. We love turning your ideas into the centrepiece of the table.</p><button className="button dark-button" onClick={() => setCustomize(cakes[2])}>Start a custom cake <ArrowRight size={16} /></button></div><div className="offer-art"><CakeSlice size={82} strokeWidth={1} /><span>Custom<br />made</span></div></div></section>
 
         <section id="contact" className="section contact-section container"><div className="contact-copy"><p className="eyebrow">COME SAY HELLO</p><h2>We would love<br /><em>to meet you.</em></h2><p>Drop by for a warm slice, call us for a celebration, or send a WhatsApp message when you are ready to order.</p><div className="contact-details"><a href="https://www.google.com/maps/search/?api=1&query=The%20Cake%20Factory%20and%20Bakery%2C%20Horaijon%20clz%2Cbutwal%20%2C%20lumbini" target="_blank" rel="noreferrer"><MapPin size={18} /><span><strong>Find us</strong>Horaijon clz,butwal , lumbini</span></a><a href="tel:9707597002"><Phone size={18} /><span><strong>Call us</strong>9707597002 · 9861816248 · 9764350410</span></a><a href="mailto:hello@thecakefactory.example"><Mail size={18} /><span><strong>Hours</strong>Every day · 8:00 AM — 8:00 PM</span></a></div></div><div className="contact-card"><div className="contact-card-top"><span>ORDER SOMETHING LOVELY</span><Sparkles size={19} /></div><h3>Let’s make<br />your day sweeter.</h3><p>For the quickest response, message us on WhatsApp.</p><a className="button primary full-button" href="https://wa.me/9779707597002" target="_blank" rel="noreferrer">WhatsApp us <ArrowRight size={16} /></a><a className="call-link" href="tel:9707597002"><Phone size={15} /> Or call 9707597002</a></div></section>
       </main>
+      ) : (
+      <div>
+        {route === PAGES.birthday.path && <BirthdayPage onGoHome={goHome} />}
+        {route === PAGES.chocolate.path && <ChocolatePage onGoHome={goHome} />}
+        {route === PAGES.wedding.path && <WeddingPage onGoHome={goHome} />}
+        {route === PAGES.custom.path && <CustomPage onGoHome={goHome} />}
+        {route === PAGES.delivery.path && <DeliveryPage onGoHome={goHome} />}
+        {route === PAGES.pastry.path && <PastryPage onGoHome={goHome} />}
+        {route === PAGES.blog.path && <BlogPage />}
+        {![PAGES.birthday.path, PAGES.chocolate.path, PAGES.wedding.path, PAGES.custom.path, PAGES.delivery.path, PAGES.pastry.path, PAGES.blog.path].includes(route) && <NotFoundPage />}
+      </div>
+      )}
 
-      <footer><div className="container footer-grid"><div className="footer-brand"><button className="brand" onClick={() => scrollTo('home')}><span className="brand-mark"><CakeSlice size={20} /></span><span>The Cake Factory<small>& Bakery</small></span></button><p>Sweet moments, freshly baked in the heart of Butwal.</p><div className="socials"><a href="https://instagram.com" target="_blank" rel="noreferrer"><Instagram size={17} /></a><a href="https://wa.me/9779707597002" target="_blank" rel="noreferrer"><Phone size={17} /></a></div></div><div><h4>Explore</h4><button onClick={() => scrollTo('cakes')}>Cakes</button><button onClick={() => scrollTo('pizza')}>Pizza</button><button onClick={() => scrollTo('gallery')}>Gallery</button><button onClick={() => scrollTo('offers')}>Custom orders</button></div><div><h4>Visit</h4><p>Horaijon clz,butwal , lumbini</p><a href="tel:9707597002">9707597002</a><a href="tel:9861816248">9861816248</a></div><div><h4>Good to know</h4><p>Made fresh daily.<br />WhatsApp ordering available.<br />Local pickup and delivery.</p><button className="footer-account" onClick={() => setAccountOpen(true)}>My account <ArrowRight size={14} /></button></div></div><div className="container copyright"><span>© 2026 The Cake Factory & Bakery</span><span>Accounts and saved details stay on this browser.</span></div></footer>
+      <footer><div className="container footer-grid"><div className="footer-brand"><button className="brand" onClick={() => scrollTo('home')}><span className="brand-mark"><CakeSlice size={20} /></span><span>The Cake Factory<small>& Bakery</small></span></button><p>Sweet moments, freshly baked in the heart of Butwal.</p><div className="socials"><a href="https://instagram.com" target="_blank" rel="noreferrer"><Instagram size={17} /></a><a href="https://wa.me/9779707597002" target="_blank" rel="noreferrer"><Phone size={17} /></a></div></div><div><h4>Explore</h4><button onClick={() => scrollTo('cakes')}>Cakes</button><button onClick={() => scrollTo('pizza')}>Pizza</button><button onClick={() => scrollTo('gallery')}>Gallery</button><button onClick={() => scrollTo('offers')}>Custom orders</button><div className="footer-seo-links"><a href="#/birthday-cake-butwal">Birthday Cake in Butwal</a><a href="#/chocolate-cake-butwal">Chocolate Cakes</a><a href="#/wedding-cake-butwal">Wedding Cakes</a><a href="#/custom-cakes-butwal">Custom Cakes</a><a href="#/cake-delivery-butwal">Cake Delivery</a><a href="#/pastry-shop-butwal">Pastry Shop</a><a href="#/cake-guides">Cake Guides</a></div></div><div><h4>Visit</h4><p>Horaijon clz,butwal , lumbini</p><a href="tel:9707597002">9707597002</a><a href="tel:9861816248">9861816248</a></div><div><h4>Good to know</h4><p>Made fresh daily.<br />WhatsApp ordering available.<br />Local pickup and delivery.</p><button className="footer-account" onClick={() => setAccountOpen(true)}>My account <ArrowRight size={14} /></button></div></div><div className="container copyright"><span>© 2026 The Cake Factory & Bakery</span><span>Accounts and saved details stay on this browser.</span></div></footer>
 
       {welcome && <div className="modal-backdrop"><div className="welcome-modal"><button className="close-button" onClick={() => { setWelcome(false); sessionStorage.setItem('cake-welcome', 'true'); }}><X size={18} /></button><div className="welcome-icon"><CakeSlice size={27} /></div><p className="eyebrow">WELCOME IN</p><h2>A little sweetness<br /><em>goes a long way.</em></h2><p>Thanks for stopping by The Cake Factory. Take your time, choose something lovely, and let us bake the rest.</p><button className="button primary full-button" onClick={() => { setWelcome(false); sessionStorage.setItem('cake-welcome', 'true'); }}>Explore the bakery <ArrowRight size={16} /></button></div></div>}
       {customize && <CustomizeModal product={customize} onClose={() => setCustomize(null)} onAdd={(details) => { addToCart(customize, details); setCustomize(null); }} />}
@@ -252,18 +327,30 @@ function App() {
   );
 }
 
+function NotFoundPage() {
+  useEffect(() => {
+    document.title = 'Page not found | The Cake Factory & Bakery Butwal';
+    const meta = document.createElement('meta');
+    meta.name = 'robots';
+    meta.content = 'noindex';
+    document.head.appendChild(meta);
+    return () => { meta.remove(); };
+  }, []);
+  return <main className="seo-page"><div className="container" style={{ textAlign: 'center', padding: '60px 0' }}><h1>We could not find that page.</h1><p className="seo-lead" style={{ margin: '0 auto 30px' }}>The page you are looking for may have moved. Explore our fresh cakes instead.</p><a className="button primary" href="#/">Back to the bakery</a></div></main>;
+}
+
 function ProductCard({ product, wished, onWish, onAdd, onCustomize }: { product: Product; wished: boolean; onWish: (id: string) => void; onAdd: (product: Product) => void; onCustomize: (product: Product) => void }) {
-  return <article className="product-card"><div className="product-image"><img src={product.image} alt={product.name} /><button className={wished ? 'wish-button wished' : 'wish-button'} onClick={() => onWish(product.id)} aria-label="Add to wishlist"><Heart size={17} fill={wished ? 'currentColor' : 'none'} /></button><span className="product-tag">{product.category}</span></div><div className="product-content"><div className="product-title"><h3>{product.name}</h3><strong>{money(product.price || 0)}</strong></div><p>{product.description}</p><div className="product-actions">{product.type === 'cake' && <button className="customize-button" onClick={() => onCustomize(product)}>Customize <ArrowRight size={14} /></button>}<button className={product.type === 'cake' ? 'add-button' : 'add-button add-text'} onClick={() => onAdd(product)} aria-label={`Add ${product.name} to cart`}><Plus size={17} />{product.type !== 'cake' && 'Add to cart'}</button></div></div></article>;
+  return <article className="product-card"><div className="product-image"><img src={product.image} alt={`${product.name} - fresh from The Cake Factory and Bakery Butwal`} width="940" height="650" loading="lazy" /><button className={wished ? 'wish-button wished' : 'wish-button'} onClick={() => onWish(product.id)} aria-label="Add to wishlist"><Heart size={17} fill={wished ? 'currentColor' : 'none'} /></button><span className="product-tag">{product.category}</span></div><div className="product-content"><div className="product-title"><h3>{product.name}</h3><strong>{money(product.price || 0)}</strong></div><p>{product.description}</p><div className="product-actions">{product.type === 'cake' && <button className="customize-button" onClick={() => onCustomize(product)}>Customize <ArrowRight size={14} /></button>}<button className={product.type === 'cake' ? 'add-button' : 'add-button add-text'} onClick={() => onAdd(product)} aria-label={`Add ${product.name} to cart`}><Plus size={17} />{product.type !== 'cake' && 'Add to cart'}</button></div></div></article>;
 }
 
 function CustomizeModal({ product, onClose, onAdd }: { product: Product; onClose: () => void; onAdd: (details: string) => void }) {
   const [weight, setWeight] = useState('1 lb');
   const [message, setMessage] = useState('');
-  return <div className="modal-backdrop"><div className="form-modal customize-modal"><div className="modal-head"><div><p className="eyebrow">MAKE IT YOURS</p><h2>{product.name}</h2></div><button className="close-button" onClick={onClose}><X size={18} /></button></div><img className="modal-product-image" src={product.image} alt={product.name} /><div className="custom-grid"><label>Cake weight<select value={weight} onChange={(event) => setWeight(event.target.value)}>{['0.5 lb', '1 lb', '1.5 lb', '2 lb', '2.5 lb', '3 lb'].map((size) => <option key={size}>{size}</option>)}</select></label><label>Birthday name<input placeholder="e.g. Anisha" /></label><label className="wide">Cake message<input value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Happy birthday..." /></label><label className="wide">Special instructions<textarea placeholder="Any little details we should know?" /></label></div><div className="price-note"><span>Starting price <strong>{money(product.price || 0)}</strong></span><small>Final price for custom weight or details may be confirmed by our bakery team.</small></div><button className="button primary full-button" onClick={() => onAdd(`${weight}${message ? `, message: ${message}` : ''}`)}>Add customized cake <Plus size={17} /></button></div></div>;
+  return <div className="modal-backdrop"><div className="form-modal customize-modal"><div className="modal-head"><div><p className="eyebrow">MAKE IT YOURS</p><h2>{product.name}</h2></div><button className="close-button" onClick={onClose}><X size={18} /></button></div><img className="modal-product-image" src={product.image} alt={product.name} loading="lazy" /><div className="custom-grid"><label>Cake weight<select value={weight} onChange={(event) => setWeight(event.target.value)}>{['0.5 lb', '1 lb', '1.5 lb', '2 lb', '2.5 lb', '3 lb'].map((size) => <option key={size}>{size}</option>)}</select></label><label>Birthday name<input placeholder="e.g. Anisha" /></label><label className="wide">Cake message<input value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Happy birthday..." /></label><label className="wide">Special instructions<textarea placeholder="Any little details we should know?" /></label></div><div className="price-note"><span>Starting price <strong>{money(product.price || 0)}</strong></span><small>Final price for custom weight or details may be confirmed by our bakery team.</small></div><button className="button primary full-button" onClick={() => onAdd(`${weight}${message ? `, message: ${message}` : ''}`)}>Add customized cake <Plus size={17} /></button></div></div>;
 }
 
 function CartDrawer({ cart, total, onClose, onUpdate, onRemove, onClear, onCheckout }: { cart: CartItem[]; total: number; onClose: () => void; onUpdate: (index: number, amount: number) => void; onRemove: (index: number) => void; onClear: () => void; onCheckout: () => void }) {
-  return <div className="drawer-backdrop" onClick={onClose}><aside className="cart-drawer" onClick={(event) => event.stopPropagation()}><div className="drawer-head"><div><p className="eyebrow">YOUR BASKET</p><h2>{cart.length ? `${cart.reduce((sum, item) => sum + item.quantity, 0)} items` : 'A little empty'}</h2></div><button className="close-button" onClick={onClose}><X size={18} /></button></div>{cart.length ? <><div className="cart-items">{cart.map((item, index) => <div className="cart-item" key={`${item.id}-${index}`}><img src={item.image} alt={item.name} /><div className="cart-item-info"><h3>{item.name}</h3><span>{item.size || item.customization || item.category}</span><strong>{item.price ? money(item.price * item.quantity) : 'Contact for Price'}</strong><div className="quantity"><button onClick={() => onUpdate(index, -1)}><Minus size={13} /></button><b>{item.quantity}</b><button onClick={() => onUpdate(index, 1)}><Plus size={13} /></button></div></div><button className="remove-button" onClick={() => onRemove(index)}><Trash2 size={15} /></button></div>)}</div><div className="drawer-bottom"><div className="subtotal"><span>Subtotal</span><strong>{money(total)}</strong></div><p>Delivery charges, if applicable, will be confirmed by our team.</p><button className="button primary full-button" onClick={onCheckout}>Proceed to checkout <ArrowRight size={16} /></button><button className="clear-button" onClick={onClear}>Clear basket</button></div></> : <div className="empty-cart"><ShoppingBag size={36} /><p>Your basket is waiting for something lovely.</p><button className="button outline" onClick={onClose}>Continue shopping</button></div>}</aside></div>;
+  return <div className="drawer-backdrop" onClick={onClose}><aside className="cart-drawer" onClick={(event) => event.stopPropagation()}><div className="drawer-head"><div><p className="eyebrow">YOUR BASKET</p><h2>{cart.length ? `${cart.reduce((sum, item) => sum + item.quantity, 0)} items` : 'A little empty'}</h2></div><button className="close-button" onClick={onClose}><X size={18} /></button></div>{cart.length ? <><div className="cart-items">{cart.map((item, index) => <div className="cart-item" key={`${item.id}-${index}`}><img src={item.image} alt={item.name} loading="lazy" /><div className="cart-item-info"><h3>{item.name}</h3><span>{item.size || item.customization || item.category}</span><strong>{item.price ? money(item.price * item.quantity) : 'Contact for Price'}</strong><div className="quantity"><button onClick={() => onUpdate(index, -1)}><Minus size={13} /></button><b>{item.quantity}</b><button onClick={() => onUpdate(index, 1)}><Plus size={13} /></button></div></div><button className="remove-button" onClick={() => onRemove(index)}><Trash2 size={15} /></button></div>)}</div><div className="drawer-bottom"><div className="subtotal"><span>Subtotal</span><strong>{money(total)}</strong></div><p>Delivery charges, if applicable, will be confirmed by our team.</p><button className="button primary full-button" onClick={onCheckout}>Proceed to checkout <ArrowRight size={16} /></button><button className="clear-button" onClick={onClear}>Clear basket</button></div></> : <div className="empty-cart"><ShoppingBag size={36} /><p>Your basket is waiting for something lovely.</p><button className="button outline" onClick={onClose}>Continue shopping</button></div>}</aside></div>;
 }
 
 function CheckoutModal({ cart, total, onClose, onSubmit }: { cart: CartItem[]; total: number; onClose: () => void; onSubmit: (event: React.FormEvent<HTMLFormElement>) => void }) {
