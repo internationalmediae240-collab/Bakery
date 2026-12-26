@@ -1,0 +1,15 @@
+{
+  "rewrites": [
+    { "source": "/birthday-cakes-in-butwal", "destination": "/index.html" },
+    { "source": "/chocolate-cakes-in-butwal", "destination": "/index.html" },
+    { "source": "/wedding-cakes-in-butwal", "destination": "/index.html" },
+    { "source": "/custom-cakes-in-butwal", "destination": "/index.html" },
+    { "source": "/cake-delivery-butwal", "destination": "/index.html" },
+    { "source": "/pastry-shop-butwal", "destination": "/index.html" },
+    { "source": "/cake-guides", "destination": "/index.html" },
+    { "source": "/birthday-cake-butwal", "destination": "/index.html" },
+    { "source": "/chocolate-cake-butwal", "destination": "/index.html" },
+    { "source": "/wedding-cake-butwal", "destination": "/index.html" },
+    { "source": "/custom-cakes-butwal", "destination": "/index.html" }
+  ]
+}

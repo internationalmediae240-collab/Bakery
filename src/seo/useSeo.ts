@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { PAGES, SITE, type SeoPage } from './pages';
+import { SITE, type SeoPage } from './pages';
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
@@ -27,9 +27,16 @@ export function useSeo(page: SeoPage, jsonLd: object[], enabled = true) {
     }
     canonical.href = `${SITE}${page.path}`;
 
+    upsertMeta('property', 'og:type', 'website');
+    upsertMeta('property', 'og:site_name', 'The Cake Factory and Bakery');
     upsertMeta('property', 'og:title', page.title);
     upsertMeta('property', 'og:description', page.description);
     upsertMeta('property', 'og:url', `${SITE}${page.path}`);
+    upsertMeta('property', 'og:image', 'https://images.pexels.com/photos/39240987/pexels-photo-39240987.jpeg?auto=compress&cs=tinysrgb&h=650&w=940');
+    upsertMeta('property', 'og:image:alt', `Fresh cakes from The Cake Factory and Bakery in Butwal`);
+    upsertMeta('name', 'twitter:title', page.title);
+    upsertMeta('name', 'twitter:description', page.description);
+    upsertMeta('name', 'twitter:image', 'https://images.pexels.com/photos/39240987/pexels-photo-39240987.jpeg?auto=compress&cs=tinysrgb&h=650&w=940');
 
     const scripts: HTMLScriptElement[] = [];
     for (const data of jsonLd) {

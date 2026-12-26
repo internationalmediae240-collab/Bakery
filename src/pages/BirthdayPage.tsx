@@ -1,7 +1,7 @@
 import { CakeSlice, Gift, Phone, Truck } from 'lucide-react';
 import { PAGES } from '../seo/pages';
 import { useSeo } from '../seo/useSeo';
-import { SeoLayout, FeatureGrid, PhoneBlock, FaqBlock, CakeListLink, localBusinessJsonLd, breadcrumbJsonLd, faqJsonLd, type Faq, type Props } from './shared';
+import { SeoLayout, FeatureGrid, PhoneBlock, FaqBlock, CakeListLink, SeoImage, SEO_IMAGES, localBusinessJsonLd, breadcrumbJsonLd, faqJsonLd, type Faq, type Props } from './shared';
 
 const BIRTHDAY_FAQS: Faq[] = [
   { q: 'Do you deliver birthday cakes in Butwal?', a: 'Yes. We deliver birthday cakes across Butwal and nearby areas in Rupandehi. Delivery charges, if any, are confirmed by our team on WhatsApp when you order.' },
@@ -19,6 +19,7 @@ export function BirthdayPage({ onGoHome }: Props) {
     <SeoLayout crumbs={[{ label: 'Birthday Cakes in Butwal' }]}>
       <h1>Birthday Cakes in Butwal, baked fresh for your celebration.</h1>
       <p className="seo-lead">Looking for the perfect birthday cake in Butwal? At The Cake Factory &amp; Bakery, every birthday cake is baked the same day it is ordered, layered with fresh cream and finished by hand. Choose a classic flavour or design a fully customized birthday cake with a name, message and your favourite decorations.</p>
+      <SeoImage src={SEO_IMAGES.birthday} alt="Fresh birthday cake from The Cake Factory and Bakery in Butwal" />
       <FeatureGrid items={[
         { icon: <CakeSlice size={22} />, title: 'Fresh cream, real fruit', text: 'Vanilla, Black Forest, pineapple and strawberry cakes made fresh every morning.' },
         { icon: <Gift size={22} />, title: 'Fully customizable', text: 'Pick the weight, add a name and message, and we handle the rest.' },

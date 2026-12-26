@@ -98,6 +98,20 @@ const treats: Product[] = [
 
 const money = (amount: number) => `Rs. ${amount.toLocaleString('en-IN')}`;
 
+const routeAliases: Record<string, string> = {
+  '/birthday-cake-butwal': '/birthday-cakes-in-butwal',
+  '/chocolate-cake-butwal': '/chocolate-cakes-in-butwal',
+  '/wedding-cake-butwal': '/wedding-cakes-in-butwal',
+  '/custom-cakes-butwal': '/custom-cakes-in-butwal',
+};
+
+const getRoute = () => {
+  const pathname = window.location.pathname === '/' ? '' : window.location.pathname;
+  if (pathname) return pathname;
+  const hashRoute = window.location.hash.startsWith('#/') ? window.location.hash.slice(1) : '/';
+  return routeAliases[hashRoute] || hashRoute;
+};
+
 function App() {
   const [cart, setCart] = useState<CartItem[]>(() => JSON.parse(localStorage.getItem('cake-cart') || '[]'));
   const [wishlist, setWishlist] = useState<string[]>(() => JSON.parse(localStorage.getItem('cake-wishlist') || '[]'));
@@ -114,19 +128,23 @@ function App() {
   const [welcome, setWelcome] = useState(() => !sessionStorage.getItem('cake-welcome'));
   const [profile, setProfile] = useState(() => JSON.parse(localStorage.getItem('cake-profile') || 'null'));
   const [dark, setDark] = useState(() => localStorage.getItem('cake-dark') === 'true');
-  const [route, setRoute] = useState(() => window.location.hash.startsWith('#/') ? window.location.hash.slice(1) : '/');
+  const [route, setRoute] = useState(getRoute);
 
   useEffect(() => {
-    const sync = () => setRoute(window.location.hash.startsWith('#/') ? window.location.hash.slice(1) : '/');
+    const sync = () => setRoute(getRoute());
     window.addEventListener('hashchange', sync);
-    return () => window.removeEventListener('hashchange', sync);
+    window.addEventListener('popstate', sync);
+    return () => {
+      window.removeEventListener('hashchange', sync);
+      window.removeEventListener('popstate', sync);
+    };
   }, []);
 
   useEffect(() => { window.scrollTo(0, 0); }, [route]);
 
   const goHome = (section: string) => {
     if (route !== '/') {
-      window.location.hash = '';
+      window.history.pushState({}, '', '/');
       setRoute('/');
       window.setTimeout(() => document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' }), 80);
     } else {
@@ -149,7 +167,13 @@ function App() {
   const cartTotal = cart.reduce((total, item) => total + (item.price || 0) * item.quantity, 0);
 
   const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    if (route !== '/') {
+      window.history.pushState({}, '', '/');
+      setRoute('/');
+      window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 80);
+    } else {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    }
     setActiveSection(id);
     setMobileMenu(false);
   };
@@ -249,11 +273,11 @@ function App() {
 
       {route === '/' ? (
       <main>
-        <section id="home" className="hero"><div className="hero-image"><img src={cakeImage} alt="Fresh birthday and celebration cakes at The Cake Factory and Bakery in Butwal, Nepal" width="940" height="650" /></div><div className="hero-copy container"><p className="eyebrow"><span /> BUTWAL'S SWEETEST ADDRESS</p><h1>Freshly baked<br /><em>happiness,</em><br />made with love in Butwal.</h1><p className="hero-text">Delicious cakes, freshly prepared pizzas and sweet moments for every celebration.</p><div className="hero-buttons"><button className="button primary" onClick={() => scrollTo('cakes')}>Explore our cakes <ArrowRight size={16} /></button><button className="button text-button" onClick={() => scrollTo('pizza')}>Order pizza <ArrowRight size={16} /></button></div><div className="hero-note"><div className="avatar-stack"><span>TC</span><span>♡</span><span>★</span></div><p><strong>Made fresh, just for you.</strong><br />Every order is a little celebration.</p></div></div><div className="hero-stamp"><Star size={15} fill="currentColor" /> Baked today<br /><strong>with care</strong></div></section>
+        <section id="home" className="hero"><div className="hero-image"><img src={cakeImage} alt="Fresh birthday and celebration cakes at The Cake Factory and Bakery in Butwal, Nepal" width="940" height="650" /></div><div className="hero-copy container"><p className="eyebrow"><span /> BUTWAL'S SWEETEST ADDRESS</p><h1>The Cake Factory and Bakery – Your Trusted Cake Shop in Butwal</h1><p className="hero-text">The Cake Factory and Bakery is your trusted cake shop in Butwal, serving freshly made birthday cakes, chocolate cakes, wedding cakes and custom cakes from Horaijon CLZ, Rupandehi. Order through WhatsApp for bakery pickup or local delivery.</p><div className="hero-buttons"><button className="button primary" onClick={() => scrollTo('cakes')}>Explore our cakes <ArrowRight size={16} /></button><button className="button text-button" onClick={() => scrollTo('pizza')}>Order pizza <ArrowRight size={16} /></button></div><div className="hero-note"><div className="avatar-stack"><span>TC</span><span>♡</span><span>★</span></div><p><strong>Made fresh, just for you.</strong><br />Every order is a little celebration.</p></div></div><div className="hero-stamp"><Star size={15} fill="currentColor" /> Baked today<br /><strong>with care</strong></div></section>
 
         <section className="trust-bar"><div><span className="trust-icon"><Sparkles size={18} /></span><p><strong>Freshly prepared</strong><small>Made to order, always</small></p></div><div><span className="trust-icon"><UtensilsCrossed size={18} /></span><p><strong>Premium ingredients</strong><small>Only the good stuff</small></p></div><div><span className="trust-icon"><Heart size={18} /></span><p><strong>Made with love</strong><small>From our family to yours</small></p></div><div><span className="trust-icon"><Phone size={18} /></span><p><strong>Easy WhatsApp ordering</strong><small>We are one message away</small></p></div></section>
 
-        <section id="about" className="section about-section container"><div className="about-photo"><img src={pastryImage} alt="Freshly baked pastries and cakes at our bakery in Butwal, Nepal" width="940" height="650" loading="lazy" /><div className="photo-label"><span>Since today</span><strong>Good things<br />take time.</strong></div></div><div className="about-copy"><p className="eyebrow">A LITTLE ABOUT US</p><h2>Small moments.<br /><em>Big memories.</em></h2><p>At The Cake Factory & Bakery, we believe the best celebrations begin with something made by hand. From a quiet slice of cake to a table full of hungry friends, our kitchen is here for life's delicious in-between moments.</p><p>Our cakes are finished with patience, our pizzas are served warm, and every order is made with the kind of care we would serve our own family.</p><button className="button outline" onClick={() => scrollTo('contact')}>Visit our bakery <MapPin size={16} /></button></div></section>
+        <section id="about" className="section about-section container"><div className="about-photo"><img src={pastryImage} alt="Freshly baked pastries and cakes at our bakery in Butwal, Nepal" width="940" height="650" loading="lazy" /><div className="photo-label"><span>Since today</span><strong>Good things<br />take time.</strong></div></div><div className="about-copy"><p className="eyebrow">A LITTLE ABOUT US</p><h2>A trusted cake shop in Butwal.<br /><em>Big memories.</em></h2><p>At The Cake Factory & Bakery, we believe the best celebrations begin with something made by hand. From a quiet slice of cake to a table full of hungry friends, our kitchen is here for life's delicious in-between moments.</p><p>Our cakes are finished with patience, our pizzas are served warm, and every order is made with the kind of care we would serve our own family.</p><button className="button outline" onClick={() => scrollTo('contact')}>Visit our bakery <MapPin size={16} /></button></div></section>
 
         <section className="ai-features-section">
           <div className="container">
@@ -291,7 +315,7 @@ function App() {
           </div>
         </section>
 
-        <section id="cakes" className="section catalog-section"><div className="container"><div className="section-heading"><div><p className="eyebrow">THE CAKE COUNTER</p><h2>Choose your <em>sweet thing.</em></h2></div><p className="section-intro">From familiar favourites to rich, celebratory layers. Every cake starts with a little joy.</p></div><div className="catalog-toolbar"><div className="search-field"><Search size={17} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search cakes..." /></div><div className="filter-pills">{['All', 'Classic', 'Chocolate', 'Fruit', 'Signature'].map((filter) => <button key={filter} className={cakeFilter === filter ? 'selected' : ''} onClick={() => setCakeFilter(filter)}>{filter}</button>)}</div><label className="sort-select">Sort <select value={sortPrice} onChange={(event) => setSortPrice(event.target.value)}><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select><ChevronDown size={14} /></label></div><div className="product-grid">{filteredCakes.map((cake) => <ProductCard key={cake.id} product={cake} wished={wishlist.includes(cake.id)} onWish={toggleWishlist} onAdd={addToCart} onCustomize={setCustomize} />)}</div></div></section>
+        <section id="cakes" className="section catalog-section"><div className="container"><div className="section-heading"><div><p className="eyebrow">THE CAKE COUNTER</p><h2>Cake shop in Butwal:<br /><em>choose your sweet thing.</em></h2></div><p className="section-intro">From familiar favourites to rich, celebratory layers. Every cake starts with a little joy.</p></div><div className="catalog-toolbar"><div className="search-field"><Search size={17} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search cakes..." /></div><div className="filter-pills">{['All', 'Classic', 'Chocolate', 'Fruit', 'Signature'].map((filter) => <button key={filter} className={cakeFilter === filter ? 'selected' : ''} onClick={() => setCakeFilter(filter)}>{filter}</button>)}</div><label className="sort-select">Sort <select value={sortPrice} onChange={(event) => setSortPrice(event.target.value)}><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select><ChevronDown size={14} /></label></div><div className="product-grid">{filteredCakes.map((cake) => <ProductCard key={cake.id} product={cake} wished={wishlist.includes(cake.id)} onWish={toggleWishlist} onAdd={addToCart} onCustomize={setCustomize} />)}</div></div></section>
 
         <section id="pizza" className="pizza-section"><div className="container pizza-inner"><div className="pizza-copy"><p className="eyebrow">FROM THE OVEN</p><h2>Pizza night,<br /><em>done right.</em></h2><p>Golden edges, generous toppings and a whole lot of comfort. Pick your favourite and let us make it fresh.</p><div className="pizza-options">{pizzas.filter((pizza) => pizza.price).map((pizza) => <button key={pizza.id} className="pizza-row" onClick={() => addToCart(pizza)}><span><strong>{pizza.category} pizza</strong><small>{pizza.size} · freshly baked</small></span><b>{money(pizza.price || 0)}</b><Plus size={17} /></button>)}</div><p className="contact-price">Large veg pizza? <a href="tel:9707597002">Contact us for price</a></p></div><div className="pizza-visual"><img src={pizzaImage} alt="Freshly baked veg and chicken pizza at The Cake Factory Butwal" width="940" height="650" loading="lazy" /><div className="pizza-badge"><span>Hot from<br />the oven</span><UtensilsCrossed size={23} /></div></div></div></section>
 
@@ -316,7 +340,7 @@ function App() {
       </div>
       )}
 
-      <footer><div className="container footer-grid"><div className="footer-brand"><button className="brand" onClick={() => scrollTo('home')}><span className="brand-mark"><CakeSlice size={20} /></span><span>The Cake Factory<small>& Bakery</small></span></button><p>Sweet moments, freshly baked in the heart of Butwal.</p><div className="socials"><a href="https://instagram.com" target="_blank" rel="noreferrer"><Instagram size={17} /></a><a href="https://wa.me/9779707597002" target="_blank" rel="noreferrer"><Phone size={17} /></a></div></div><div><h4>Explore</h4><button onClick={() => scrollTo('cakes')}>Cakes</button><button onClick={() => scrollTo('pizza')}>Pizza</button><button onClick={() => scrollTo('gallery')}>Gallery</button><button onClick={() => scrollTo('offers')}>Custom orders</button><div className="footer-seo-links"><a href="#/birthday-cake-butwal">Birthday Cake in Butwal</a><a href="#/chocolate-cake-butwal">Chocolate Cakes</a><a href="#/wedding-cake-butwal">Wedding Cakes</a><a href="#/custom-cakes-butwal">Custom Cakes</a><a href="#/cake-delivery-butwal">Cake Delivery</a><a href="#/pastry-shop-butwal">Pastry Shop</a><a href="#/cake-guides">Cake Guides</a></div></div><div><h4>Visit</h4><p>Horaijon clz,butwal , lumbini</p><a href="tel:9707597002">9707597002</a><a href="tel:9861816248">9861816248</a></div><div><h4>Good to know</h4><p>Made fresh daily.<br />WhatsApp ordering available.<br />Local pickup and delivery.</p><button className="footer-account" onClick={() => setAccountOpen(true)}>My account <ArrowRight size={14} /></button></div></div><div className="container copyright"><span>© 2026 The Cake Factory & Bakery</span><span>Accounts and saved details stay on this browser.</span></div></footer>
+      <footer><div className="container footer-grid"><div className="footer-brand"><button className="brand" onClick={() => scrollTo('home')}><span className="brand-mark"><CakeSlice size={20} /></span><span>The Cake Factory<small>& Bakery</small></span></button><p>Sweet moments, freshly baked in the heart of Butwal.</p><div className="socials"><a href="https://instagram.com" target="_blank" rel="noreferrer"><Instagram size={17} /></a><a href="https://wa.me/9779707597002" target="_blank" rel="noreferrer"><Phone size={17} /></a></div></div><div><h4>Explore</h4><button onClick={() => scrollTo('cakes')}>Cakes</button><button onClick={() => scrollTo('pizza')}>Pizza</button><button onClick={() => scrollTo('gallery')}>Gallery</button><button onClick={() => scrollTo('offers')}>Custom orders</button><div className="footer-seo-links"><a href="/birthday-cakes-in-butwal">Birthday Cake in Butwal</a><a href="/chocolate-cakes-in-butwal">Chocolate Cakes</a><a href="/wedding-cakes-in-butwal">Wedding Cakes</a><a href="/custom-cakes-in-butwal">Custom Cakes</a><a href="/cake-delivery-butwal">Cake Delivery</a><a href="/pastry-shop-butwal">Pastry Shop</a><a href="/cake-guides">Cake Guides</a></div></div><div><h4>Visit</h4><p>Horaijon clz,butwal , lumbini</p><a href="tel:9707597002">9707597002</a><a href="tel:9861816248">9861816248</a></div><div><h4>Good to know</h4><p>Made fresh daily.<br />WhatsApp ordering available.<br />Local pickup and delivery.</p><button className="footer-account" onClick={() => setAccountOpen(true)}>My account <ArrowRight size={14} /></button></div></div><div className="container copyright"><span>© 2026 The Cake Factory & Bakery</span><span>Accounts and saved details stay on this browser.</span></div></footer>
 
       {welcome && <div className="modal-backdrop"><div className="welcome-modal"><button className="close-button" onClick={() => { setWelcome(false); sessionStorage.setItem('cake-welcome', 'true'); }}><X size={18} /></button><div className="welcome-icon"><CakeSlice size={27} /></div><p className="eyebrow">WELCOME IN</p><h2>A little sweetness<br /><em>goes a long way.</em></h2><p>Thanks for stopping by The Cake Factory. Take your time, choose something lovely, and let us bake the rest.</p><button className="button primary full-button" onClick={() => { setWelcome(false); sessionStorage.setItem('cake-welcome', 'true'); }}>Explore the bakery <ArrowRight size={16} /></button></div></div>}
       {customize && <CustomizeModal product={customize} onClose={() => setCustomize(null)} onAdd={(details) => { addToCart(customize, details); setCustomize(null); }} />}

@@ -1,5 +1,5 @@
 import { ArrowRight, CakeSlice, Gift, Phone, Truck } from 'lucide-react';
-import { BUSINESS, SITE } from '../seo/pages';
+import { BUSINESS, PAGES, SITE } from '../seo/pages';
 
 export type Crumb = { label: string; path?: string };
 
@@ -16,6 +16,17 @@ export function SeoLayout({ children, crumbs }: { children: React.ReactNode; cru
           {crumbs.map((c) => <span key={c.label}>{c.label}</span>)}
         </nav>
         {children}
+        <nav className="seo-related" aria-label="Cake services in Butwal">
+          <h2>Explore our Butwal cake services</h2>
+          <div className="seo-related-links">
+            <a href={PAGES.birthday.path}>Birthday cakes in Butwal</a>
+            <a href={PAGES.chocolate.path}>Chocolate cakes in Butwal</a>
+            <a href={PAGES.wedding.path}>Wedding cakes in Butwal</a>
+            <a href={PAGES.custom.path}>Custom cakes in Butwal</a>
+            <a href={PAGES.delivery.path}>Cake delivery in Butwal</a>
+            <a href="/#contact">Contact The Cake Factory and Bakery</a>
+          </div>
+        </nav>
         <section className="seo-cta">
           <div>
             <h2>Ready to order something lovely?</h2>
@@ -26,6 +37,19 @@ export function SeoLayout({ children, crumbs }: { children: React.ReactNode; cru
       </div>
     </main>
   );
+}
+
+export const SEO_IMAGES = {
+  birthday: 'https://images.pexels.com/photos/15081733/pexels-photo-15081733.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  chocolate: 'https://images.pexels.com/photos/14945393/pexels-photo-14945393.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  wedding: 'https://images.pexels.com/photos/39240987/pexels-photo-39240987.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  custom: 'https://images.pexels.com/photos/35241183/pexels-photo-35241183.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  delivery: 'https://images.pexels.com/photos/39240986/pexels-photo-39240986.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  pastry: 'https://images.pexels.com/photos/441486/pexels-photo-441486.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+};
+
+export function SeoImage({ src, alt }: { src: string; alt: string }) {
+  return <img className="seo-image" src={src} alt={alt} width="940" height="650" loading="lazy" />;
 }
 
 export function FeatureGrid({ items }: { items: { icon: React.ReactNode; title: string; text: string }[] }) {
@@ -85,7 +109,13 @@ export function localBusinessJsonLd() {
       addressRegion: BUSINESS.region,
       addressCountry: BUSINESS.country,
     },
+    description: 'The Cake Factory and Bakery is a local cake shop in Butwal serving birthday cakes, chocolate cakes, wedding cakes, custom cakes, pastries and pizza.',
+    image: 'https://images.pexels.com/photos/39240987/pexels-photo-39240987.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
     telephone: BUSINESS.phone,
+    priceRange: BUSINESS.priceRange,
+    currenciesAccepted: 'NPR',
+    paymentAccepted: 'Cash, QR payment (eSewa)',
+    servesCuisine: ['Bakery', 'Cakes', 'Pizza', 'Pastries'],
     url: `${SITE}/`,
     openingHoursSpecification: [{
       '@type': 'OpeningHoursSpecification',
@@ -98,6 +128,13 @@ export function localBusinessJsonLd() {
       { '@type': 'AdministrativeArea', name: 'Rupandehi' },
       { '@type': 'AdministrativeArea', name: 'Lumbini Province' },
     ],
+    contactPoint: [{
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      telephone: BUSINESS.phone,
+      areaServed: 'NP',
+      availableLanguage: ['English', 'Nepali'],
+    }],
   };
 }
 

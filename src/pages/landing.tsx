@@ -1,7 +1,7 @@
 import { ArrowRight, CakeSlice, Gift, Heart, Phone, Star, Truck } from 'lucide-react';
 import { PAGES } from '../seo/pages';
 import { useSeo } from '../seo/useSeo';
-import { SeoLayout, FeatureGrid, PhoneBlock, FaqBlock, CakeListLink, localBusinessJsonLd, breadcrumbJsonLd, faqJsonLd, type Faq, type Props } from './shared';
+import { SeoLayout, FeatureGrid, PhoneBlock, FaqBlock, CakeListLink, SeoImage, SEO_IMAGES, localBusinessJsonLd, breadcrumbJsonLd, faqJsonLd, type Faq, type Props } from './shared';
 
 /* ---------------- Chocolate ---------------- */
 
@@ -21,6 +21,7 @@ export function ChocolatePage({ onGoHome }: Props) {
     <SeoLayout crumbs={[{ label: 'Chocolate Cakes in Butwal' }]}>
       <h1>Chocolate Cakes in Butwal for serious chocolate lovers.</h1>
       <p className="seo-lead">Our chocolate cakes are the reason many of our customers first walked through the door. Deep, chocolatey layers, silky ganache and a truffle finish that makes every bite feel like a celebration. Baked fresh every day in our Butwal bakery and delivered across Rupandehi.</p>
+      <SeoImage src={SEO_IMAGES.chocolate} alt="Rich chocolate cake with ganache from The Cake Factory and Bakery in Butwal" />
       <FeatureGrid items={[
         { icon: <CakeSlice size={22} />, title: 'Rich truffle layers', text: 'Our signature Truffle Chocolate cake is layered with smooth, dark ganache.' },
         { icon: <Star size={22} />, title: 'Butwal favourite', text: 'The most requested flavour for birthdays, anniversaries and office parties.' },
@@ -55,6 +56,7 @@ export function WeddingPage({ onGoHome }: Props) {
     <SeoLayout crumbs={[{ label: 'Wedding & Anniversary Cakes in Butwal' }]}>
       <h1>Wedding &amp; Anniversary Cakes in Butwal, designed with you.</h1>
       <p className="seo-lead">A wedding cake should taste as beautiful as the day looks. At The Cake Factory &amp; Bakery in Butwal, we work with couples to design custom wedding and anniversary cakes — from elegant single tiers to celebration centrepieces that feed the whole table. Tell us your theme, colours and guest count, and our bakers will bring it to life.</p>
+      <SeoImage src={SEO_IMAGES.wedding} alt="Celebration cake for wedding and anniversary orders in Butwal" />
       <FeatureGrid items={[
         { icon: <Heart size={22} />, title: 'Designed with you', text: 'Share your theme and colours and we sketch the cake around your day.' },
         { icon: <CakeSlice size={22} />, title: 'Fresh, never frozen', text: 'Every wedding cake is baked close to your date, never stored.' },
@@ -89,6 +91,7 @@ export function CustomPage({ onGoHome }: Props) {
     <SeoLayout crumbs={[{ label: 'Custom Cakes in Butwal' }]}>
       <h1>Custom Cakes in Butwal, made exactly how you imagine.</h1>
       <p className="seo-lead">A custom cake turns an ordinary celebration into a memory. At The Cake Factory &amp; Bakery, customizing is simple: choose your flavour, pick the weight, add a name and a message, and our bakers finish the rest by hand. Everything is confirmed with you on WhatsApp before we bake.</p>
+      <SeoImage src={SEO_IMAGES.custom} alt="Custom decorated cake available from The Cake Factory and Bakery in Butwal" />
       <FeatureGrid items={[
         { icon: <CakeSlice size={22} />, title: 'Choose your flavour', text: 'Vanilla, chocolate, Black Forest, pineapple, strawberry, Blue Berry and more.' },
         { icon: <Gift size={22} />, title: 'Names & messages', text: 'Add a birthday name and a personal message, written by hand.' },
@@ -123,6 +126,7 @@ export function DeliveryPage({ onGoHome }: Props) {
     <SeoLayout crumbs={[{ label: 'Cake Delivery in Butwal' }]}>
       <h1>Cake Delivery in Butwal, fresh and on time.</h1>
       <p className="seo-lead">Need a cake delivered in Butwal today or tomorrow? The Cake Factory &amp; Bakery makes online cake ordering simple: pick your cake, complete a quick checkout, and WhatsApp opens with your order ready to send. Our bakers bake it fresh and our team delivers it across Butwal, Rupandehi — or you can pick it up at the bakery.</p>
+      <SeoImage src={SEO_IMAGES.delivery} alt="Fresh bakery cake prepared for local delivery in Butwal" />
       <FeatureGrid items={[
         { icon: <Truck size={22} />, title: 'Local delivery', text: 'We deliver across Butwal and nearby areas in Rupandehi, every day.' },
         { icon: <Phone size={22} />, title: 'WhatsApp ordering', text: 'The fastest way to order — one message and your cake is confirmed.' },
@@ -157,6 +161,7 @@ export function PastryPage({ onGoHome }: Props) {
     <SeoLayout crumbs={[{ label: 'Pastry Shop in Butwal' }]}>
       <h1>Pastry Shop in Butwal for everyday fresh bakes.</h1>
       <p className="seo-lead">Sometimes the sweetest moments are the small ones — a cream doughnut with afternoon tea, a flaky pastry between errands, a burger shared with a friend. Our pastry trays in Butwal are refilled all day long, so whatever time you visit, something fresh is waiting.</p>
+      <SeoImage src={SEO_IMAGES.pastry} alt="Fresh pastry from The Cake Factory and Bakery pastry shop in Butwal" />
       <FeatureGrid items={[
         { icon: <CakeSlice size={22} />, title: 'Doughnuts', text: 'Cream, chocolate, strawberry, blueberry and pineapple — from Rs. 40.' },
         { icon: <Star size={22} />, title: 'Pastries', text: 'Golden, flaky pastry baked fresh, simple or customized — from Rs. 70.' },
