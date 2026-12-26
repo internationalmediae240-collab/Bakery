@@ -110,7 +110,7 @@ export function localBusinessJsonLd() {
       addressCountry: BUSINESS.country,
     },
     description: 'The Cake Factory and Bakery is a local cake shop in Butwal serving birthday cakes, chocolate cakes, wedding cakes, custom cakes, pastries and pizza.',
-    image: 'https://images.pexels.com/photos/39240987/pexels-photo-39240987.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    image: `${SITE}/og-cake-shop-butwal.jpg`,
     telephone: BUSINESS.phone,
     priceRange: BUSINESS.priceRange,
     currenciesAccepted: 'NPR',

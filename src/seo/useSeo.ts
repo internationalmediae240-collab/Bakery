@@ -32,11 +32,14 @@ export function useSeo(page: SeoPage, jsonLd: object[], enabled = true) {
     upsertMeta('property', 'og:title', page.title);
     upsertMeta('property', 'og:description', page.description);
     upsertMeta('property', 'og:url', `${SITE}${page.path}`);
-    upsertMeta('property', 'og:image', 'https://images.pexels.com/photos/39240987/pexels-photo-39240987.jpeg?auto=compress&cs=tinysrgb&h=650&w=940');
-    upsertMeta('property', 'og:image:alt', `Fresh cakes from The Cake Factory and Bakery in Butwal`);
+    upsertMeta('property', 'og:image', 'https://thecakefactorybutwal.vercel.app/og-cake-shop-butwal.jpg');
+    upsertMeta('property', 'og:image:alt', 'Chocolate cake slices from The Cake Factory and Bakery in Butwal');
+    upsertMeta('property', 'og:image:width', '1200');
+    upsertMeta('property', 'og:image:height', '630');
+    upsertMeta('property', 'og:image:type', 'image/jpeg');
     upsertMeta('name', 'twitter:title', page.title);
     upsertMeta('name', 'twitter:description', page.description);
-    upsertMeta('name', 'twitter:image', 'https://images.pexels.com/photos/39240987/pexels-photo-39240987.jpeg?auto=compress&cs=tinysrgb&h=650&w=940');
+    upsertMeta('name', 'twitter:image', 'https://thecakefactorybutwal.vercel.app/og-cake-shop-butwal.jpg');
 
     const scripts: HTMLScriptElement[] = [];
     for (const data of jsonLd) {

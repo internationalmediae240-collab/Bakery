@@ -227,7 +227,7 @@ function App() {
     {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
-      name: 'Fresh cakes at The Cake Factory & Bakery Butwal',
+      name: 'Fresh cakes at The Cake Factory and Bakery Butwal',
       itemListElement: cakes.map((cake, index) => ({
         '@type': 'ListItem',
         position: index + 1,
@@ -237,7 +237,7 @@ function App() {
           description: cake.description,
           image: cake.image,
           category: cake.category,
-          brand: { '@type': 'Brand', name: 'The Cake Factory & Bakery' },
+          brand: { '@type': 'Brand', name: 'The Cake Factory and Bakery' },
           offers: {
             '@type': 'Offer',
             price: cake.price,

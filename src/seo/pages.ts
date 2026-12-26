@@ -68,7 +68,7 @@ export const PAGES: Record<'home' | 'birthday' | 'chocolate' | 'wedding' | 'cust
 };
 
 export const BUSINESS = {
-  name: 'The Cake Factory & Bakery',
+  name: 'The Cake Factory and Bakery',
   street: 'Horaijon CLZ',
   city: 'Butwal',
   region: 'Rupandehi, Lumbini Province',
